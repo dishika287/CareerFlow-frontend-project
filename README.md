@@ -1,4 +1,4 @@
-# CareerFlow – Internship Application Tracker
+# CareerFlow - Internship Application Tracker
 
 CareerFlow is a responsive web application designed to help students organize, track, and manage their internship applications in one place.
 

@@ -57,5 +57,3 @@ CareerFlow/
 ## Author
 
 **Dishika Rustagi**
-
-B.Tech Computer Science Engineering Student

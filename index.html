@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>ApplyMate | Internship Tracker</title>
+
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <div class="app-container">
+      <!-- Sidebar -->
+      <aside class="sidebar">
+        <h2 class="logo">ApplyMate.</h2>
+
+        <nav>
+          <a href="#" class="active" id="dashboardLink">Dashboard</a>
+          <a href="#" id="applicationsLink">Applications</a>
+          <a href="#" id="kanbanLink">Kanban Board</a>
+          <a href="#" id="settingsLink">Settings</a>
+        </nav>
+      </aside>
+
+      <!-- Main Content -->
+      <main class="main-content">
+        <header class="topbar">
+          <h1 id="pageTitle">Dashboard</h1>
+          <button id="addApplicationBtn">+ Add Application</button>
+        </header>
+
+        <!-- Add Application Form -->
+        <section class="application-form" id="applicationForm">
+          <h2>Add New Application</h2>
+
+          <form id="newApplicationForm">
+            <div class="form-group">
+              <label for="company">Company Name</label>
+              <input
+                type="text"
+                id="company"
+                placeholder="e.g. Google"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="role">Job Role</label>
+              <input
+                type="text"
+                id="role"
+                placeholder="e.g. Frontend Developer Intern"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="location">Job Location</label>
+              <input
+                type="text"
+                id="location"
+                placeholder="e.g. Remote / Delhi"
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="applicationDate">Application Date</label>
+              <input type="date" id="applicationDate" required />
+            </div>
+
+            <div class="form-group">
+              <label for="jobLink">Job Posting URL</label>
+              <input
+                type="url"
+                id="jobLink"
+                placeholder="https://example.com/job"
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="notes">Notes</label>
+              <textarea
+                id="notes"
+                placeholder="Add interview details or other notes..."
+              ></textarea>
+            </div>
+
+            <button type="submit">Save Application</button>
+            <button type="button" id="cancelFormBtn">Cancel</button>
+          </form>
+        </section>
+        <div id="dashboardPage">
+          <!-- Welcome Section -->
+          <section class="welcome">
+            <h2>Welcome back!</h2>
+            <p>Keep track of your internship journey.</p>
+          </section>
+
+          <!-- Statistics -->
+          <section class="stats-container">
+            <div class="stat-card">
+              <h3>Total Applications</h3>
+              <p id="totalApplications">0</p>
+            </div>
+
+            <div class="stat-card">
+              <h3>Interviews</h3>
+              <p id="interviews">0</p>
+            </div>
+
+            <div class="stat-card">
+              <h3>Selected</h3>
+              <p id="selected">0</p>
+            </div>
+
+            <div class="stat-card">
+              <h3>Rejected</h3>
+              <p id="rejected">0</p>
+            </div>
+          </section>
+
+          <!-- Analytics Section -->
+          <section class="analytics-section">
+            <h2>Application Analytics</h2>
+
+            <div class="analytics-grid">
+              <div class="analytics-card">
+                <h3>Status Breakdown</h3>
+                <div id="statusChart"></div>
+              </div>
+
+              <div class="analytics-card">
+                <h3>Selection Rate</h3>
+                <p id="selectionRate">0%</p>
+
+                <div class="progress-track">
+                  <div id="selectionProgress"></div>
+                </div>
+
+                <p id="selectionSummary">No applications yet.</p>
+              </div>
+            </div>
+          </section>
+          <!-- Applications -->
+          <section class="applications-section">
+            <h2>Recent Applications</h2>
+
+            <input
+              type="text"
+              id="searchInput"
+              placeholder="Search companies..."
+            />
+
+            <div id="applicationsList">
+              <p>No applications yet. Add your first one!</p>
+            </div>
+          </section>
+        </div>
+        <section id="allApplicationsPage" style="display: none">
+          <div class="page-heading">
+            <h2>All Applications</h2>
+            <p>Manage and track all your internship applications.</p>
+          </div>
+
+          <div class="applications-toolbar">
+            <input
+              type="text"
+              id="allApplicationsSearch"
+              placeholder="Search by company or role..."
+            />
+
+            <select id="statusFilter">
+              <option value="All">All Statuses</option>
+              <option value="Applied">Applied</option>
+              <option value="Interview">Interview</option>
+              <option value="Selected">Selected</option>
+              <option value="Rejected">Rejected</option>
+            </select>
+            <select id="sortBy">
+              <option value="newest">Newest First</option>
+              <option value="oldest">Oldest First</option>
+              <option value="companyAZ">Company: A–Z</option>
+              <option value="companyZA">Company: Z–A</option>
+            </select>
+          </div>
+
+          <div id="allApplicationsList"></div>
+        </section>
+        <section id="kanbanPage" style="display: none">
+          <div class="page-heading">
+            <h2>Kanban Board</h2>
+            <p>Track your internship applications at every stage.</p>
+          </div>
+
+          <div class="kanban-board">
+            <div class="kanban-column">
+              <h3>Applied</h3>
+              <div id="appliedColumn" class="kanban-cards"></div>
+            </div>
+
+            <div class="kanban-column">
+              <h3>Interview</h3>
+              <div id="interviewColumn" class="kanban-cards"></div>
+            </div>
+
+            <div class="kanban-column">
+              <h3>Selected</h3>
+              <div id="selectedColumn" class="kanban-cards"></div>
+            </div>
+
+            <div class="kanban-column">
+              <h3>Rejected</h3>
+              <div id="rejectedColumn" class="kanban-cards"></div>
+            </div>
+          </div>
+        </section>
+        <!-- Settings Page -->
+        <section id="settingsPage" style="display: none">
+          <div class="page-heading">
+            <h2>Settings</h2>
+            <p>Manage your ApplyMate preferences and data.</p>
+          </div>
+
+          <div class="settings-card">
+            <h3>Export Your Data</h3>
+            <p>Download all your internship applications as a CSV file.</p>
+            <button id="exportBtn">Export Applications</button>
+          </div>
+
+          <div class="settings-card">
+            <h3>Clear All Data</h3>
+            <p>Delete all saved internship applications.</p>
+            <button id="clearDataBtn">Clear All Applications</button>
+          </div>
+
+          <div class="settings-card">
+            <h3>Appearance</h3>
+            <p>Switch between light and dark mode.</p>
+            <button id="themeBtn">Enable Dark Mode</button>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>

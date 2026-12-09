@@ -27,7 +27,7 @@ CareerFlow is a responsive web application designed to help students organize, t
 1. Clone this repository:
 
    ```bash
-   git clone YOUR_GITHUB_REPOSITORY_URL
+   git clone https://github.com/dishika287/CareerFlow-frontend-project.git
    ```
 
 2. Open the project folder in VS Code.
